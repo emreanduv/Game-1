@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'IM Fell English', serif;
+}
+
+.victorian-bg {
+  background-image: url('https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?q=80&w=2069&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.paper-bg {
+  background-color: #f4e4bc;
+  background-image: linear-gradient(to right, rgba(255,210,0,0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,210,0,0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg transition-colors duration-200 font-semibold;
+  }
+  
+  .btn-primary {
+    @apply bg-amber-700 text-white hover:bg-amber-800;
+  }
+  
+  .btn-secondary {
+    @apply bg-stone-700 text-white hover:bg-stone-800;
+  }
+  
+  .card {
+    @apply bg-stone-100 p-6 rounded-lg shadow-lg border border-stone-300;
+  }
+}
